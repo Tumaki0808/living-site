@@ -1,10 +1,11 @@
 {
   "pages": [
+    "arcade.html",
     "games.html",
     "index.html"
   ],
   "state": "SLEEPING",
-  "cycle": 15,
-  "last_deploy": "2026-12-28T20:51:23.786680+00:00",
-  "next_wake_iso": "2026-12-29T02:31:23.785485+05:30"
+  "cycle": 16,
+  "last_deploy": "2026-12-28T20:51:55.200867+00:00",
+  "next_wake_iso": "2026-12-29T02:31:55.198346+05:30"
 }

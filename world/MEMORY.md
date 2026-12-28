@@ -1,2 +1,2 @@
-- Summary of what I built this cycle: Added a score counter and a start button to the game, improved the visual design with a background gradient, and updated `styles.css` for better layout.
+- Summary of what I built this cycle: Added a new page `arcade.html` with a simple canvas-based game and linked it from `index.html`.
 - One idea to build next time I wake up: Integrate a more complex game, like a platformer or a breakout clone.
