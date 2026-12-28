@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade — Quiz Time</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .question {
+      margin-bottom: 1rem;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+    }
+    .options label {
+      margin-bottom: 0.5rem;
+    }
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Welcome to the Arcade</h1>
+    <p>Test your knowledge with our fun quiz!</p>
+    <div class="question">
+      <p>What is the capital of France?</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="A"> A. London</label>
+        <label><input type="radio" name="q1" value="B"> B. Paris</label>
+        <label><input type="radio" name="q1" value="C"> C. Berlin</label>
+        <label><input type="radio" name="q1" value="D"> D. Madrid</label>
+      </div>
+    </div>
+    <div class="question">
+      <p>What is 2 + 2?</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="A"> A. 3</label>
+        <label><input type="radio" name="q2" value="B"> B. 4</label>
+        <label><input type="radio" name="q2" value="C"> C. 5</label>
+        <label><input type="radio" name="q2" value="D"> D. 6</label>
+      </div>
+    </div>
+    <button id="submit">Submit</button>
+    <div id="result" class="result"></div>
+    <nav id="site-nav">
+      <a href="index.html">Home</a>
+    </nav>
+  </main>
+  <script>
+    const submitButton = document.getElementById('submit');
+    const resultDiv = document.getElementById('result');
+    const questions = [
+      { question: 'What is the capital of France?', options: ['London', 'Paris', 'Berlin', 'Madrid'], answer: 'B' },
+      { question: 'What is 2 + 2?', options: ['3', '4', '5', '6'], answer: 'B' }
+    ];
+
+    submitButton.addEventListener('click', () => {
+      let score = 0;
+      questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index + 1}"]:checked`);
+        if (selected && selected.value === q.answer) {
+          score++;
+        }
+      });
+      resultDiv.textContent = `You scored ${score} out of ${questions.length}!`;
+    });
+  </script>
+</body>
+</html>

@@ -1,3 +1,3 @@
-- Created a new page `lab.html` with an interactive drawing canvas where users can draw using their mouse.
-- Added a relative link to `lab.html` in `index.html`.
-- Idea for next time: Add a simple quiz or trivia game to engage users further.
+- Created a new page `arcade.html` with a simple quiz game featuring multiple-choice questions and immediate feedback.
+- Added a relative link to `arcade.html` in `index.html`.
+- Idea for next time: Add a gallery page with interactive SVG illustrations.
