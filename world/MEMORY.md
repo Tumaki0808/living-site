@@ -1,2 +1,2 @@
-- Added color selection controls to the lab page, allowing users to draw shapes in different colors.
-- Idea for next time: Create a gallery page with interactive SVG illustrations.
+- Added a new gallery page with interactive SVG illustrations that users can click to change colors.
+- Idea for next time: Create a page with a simple game using HTML5 Canvas, where users can draw shapes that move around the screen.
