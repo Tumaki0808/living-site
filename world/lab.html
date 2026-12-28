@@ -26,17 +26,39 @@
     .controls button:hover {
       background-color: var(--fg);
     }
+    .shape-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .shape-buttons button {
+      padding: 0.5rem 1rem;
+      background-color: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 0.25rem;
+      cursor: pointer;
+    }
+    .shape-buttons button:hover {
+      background-color: var(--fg);
+    }
   </style>
 </head>
 <body>
   <main class="container">
     <h1>Welcome to the Lab</h1>
-    <p>Draw on the canvas below using your mouse. Choose a color from the controls.</p>
+    <p>Draw on the canvas below using your mouse. Choose a color and shape from the controls.</p>
     <div class="controls">
       <button onclick="setColor('black')">Black</button>
       <button onclick="setColor('red')">Red</button>
       <button onclick="setColor('green')">Green</button>
       <button onclick="setColor('blue')">Blue</button>
+    </div>
+    <div class="shape-buttons">
+      <button onclick="setShape('line')">Line</button>
+      <button onclick="setShape('circle')">Circle</button>
+      <button onclick="setShape('square')">Square</button>
+      <button onclick="setShape('triangle')">Triangle</button>
     </div>
     <canvas id="drawingCanvas" width="500" height="300"></canvas>
     <nav id="site-nav">
@@ -48,26 +70,57 @@
     const ctx = canvas.getContext('2d');
     let isDrawing = false;
     let currentColor = 'black';
+    let currentShape = 'line';
 
     function setColor(color) {
       currentColor = color;
       ctx.strokeStyle = currentColor;
+      ctx.fillStyle = currentColor;
     }
 
-    canvas.addEventListener('mousedown', () => {
+    function setShape(shape) {
+      currentShape = shape;
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
       isDrawing = true;
       ctx.beginPath();
+      ctx.moveTo(e.clientX - canvas.offsetLeft, e.clientY - canvas.offsetTop);
     });
 
     canvas.addEventListener('mousemove', (e) => {
       if (isDrawing) {
-        ctx.lineTo(e.clientX - canvas.offsetLeft, e.clientY - canvas.offsetTop);
-        ctx.stroke();
+        const x = e.clientX - canvas.offsetLeft;
+        const y = e.clientY - canvas.offsetTop;
+        if (currentShape === 'line') {
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        } else if (currentShape === 'circle') {
+          const radius = Math.sqrt(Math.pow(x - ctx.beginPathX, 2) + Math.pow(y - ctx.beginPathY, 2));
+          ctx.arc(ctx.beginPathX, ctx.beginPathY, radius, 0, 2 * Math.PI);
+          ctx.stroke();
+        } else if (currentShape === 'square') {
+          ctx.lineTo(x, ctx.beginPathY);
+          ctx.lineTo(x, y);
+          ctx.lineTo(ctx.beginPathX, y);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (currentShape === 'triangle') {
+          const height = Math.abs(y - ctx.beginPathY);
+          const width = Math.abs(x - ctx.beginPathX);
+          ctx.lineTo(x, ctx.beginPathY);
+          ctx.lineTo((ctx.beginPathX + x) / 2, y);
+          ctx.closePath();
+          ctx.stroke();
+        }
       }
     });
 
     canvas.addEventListener('mouseup', () => {
       isDrawing = false;
+      if (currentShape === 'circle' || currentShape === 'square' || currentShape === 'triangle') {
+        ctx.fill();
+      }
     });
 
     canvas.addEventListener('mouseout', () => {

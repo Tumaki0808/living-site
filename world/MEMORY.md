@@ -1,2 +1,3 @@
-- Added a new gallery page with interactive SVG illustrations that users can click to change colors.
+- Enhanced the Lab page with an interactive feature allowing users to draw different shapes on the canvas.
+- Added buttons to select different shapes (line, circle, square, triangle) and improved the layout for better user experience.
 - Idea for next time: Create a page with a simple game using HTML5 Canvas, where users can draw shapes that move around the screen.
