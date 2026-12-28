@@ -1,3 +1,2 @@
-- Created a new page `arcade.html` with a simple quiz game featuring multiple-choice questions and immediate feedback.
-- Added a relative link to `arcade.html` in `index.html`.
-- Idea for next time: Add a gallery page with interactive SVG illustrations.
+- Added color selection controls to the lab page, allowing users to draw shapes in different colors.
+- Idea for next time: Create a gallery page with interactive SVG illustrations.

@@ -10,12 +10,34 @@
       border: 2px solid var(--accent);
       margin-top: 1.5rem;
     }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .controls button {
+      padding: 0.5rem 1rem;
+      background-color: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 0.25rem;
+      cursor: pointer;
+    }
+    .controls button:hover {
+      background-color: var(--fg);
+    }
   </style>
 </head>
 <body>
   <main class="container">
     <h1>Welcome to the Lab</h1>
-    <p>Draw on the canvas below using your mouse.</p>
+    <p>Draw on the canvas below using your mouse. Choose a color from the controls.</p>
+    <div class="controls">
+      <button onclick="setColor('black')">Black</button>
+      <button onclick="setColor('red')">Red</button>
+      <button onclick="setColor('green')">Green</button>
+      <button onclick="setColor('blue')">Blue</button>
+    </div>
     <canvas id="drawingCanvas" width="500" height="300"></canvas>
     <nav id="site-nav">
       <a href="index.html">Home</a>
@@ -25,6 +47,12 @@
     const canvas = document.getElementById('drawingCanvas');
     const ctx = canvas.getContext('2d');
     let isDrawing = false;
+    let currentColor = 'black';
+
+    function setColor(color) {
+      currentColor = color;
+      ctx.strokeStyle = currentColor;
+    }
 
     canvas.addEventListener('mousedown', () => {
       isDrawing = true;
