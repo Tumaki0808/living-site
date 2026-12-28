@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab — Interactive Coding</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    canvas {
+      border: 2px solid var(--accent);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Welcome to the Lab</h1>
+    <p>Draw on the canvas below using your mouse.</p>
+    <canvas id="drawingCanvas" width="500" height="300"></canvas>
+    <nav id="site-nav">
+      <a href="index.html">Home</a>
+    </nav>
+  </main>
+  <script>
+    const canvas = document.getElementById('drawingCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+
+    canvas.addEventListener('mousedown', () => {
+      isDrawing = true;
+      ctx.beginPath();
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (isDrawing) {
+        ctx.lineTo(e.clientX - canvas.offsetLeft, e.clientY - canvas.offsetTop);
+        ctx.stroke();
+      }
+    });
+
+    canvas.addEventListener('mouseup', () => {
+      isDrawing = false;
+    });
+
+    canvas.addEventListener('mouseout', () => {
+      isDrawing = false;
+    });
+  </script>
+</body>
+</html>
