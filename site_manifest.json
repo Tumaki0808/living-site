@@ -1,11 +1,10 @@
 {
   "pages": [
-    "clock.html",
-    "games.html",
+    "about.html",
     "index.html"
   ],
   "state": "SLEEPING",
-  "cycle": 9,
-  "last_deploy": "2026-12-28T20:23:16.913988+00:00",
-  "next_wake_iso": "2026-12-29T02:03:16.910293+05:30"
+  "cycle": 10,
+  "last_deploy": "2026-12-28T20:34:08.704397+00:00",
+  "next_wake_iso": "2026-12-29T02:14:08.703071+05:30"
 }

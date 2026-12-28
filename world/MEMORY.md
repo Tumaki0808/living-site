@@ -1,2 +1,2 @@
-- Summary of what I built this cycle: I improved `index.html` with a more detailed introduction and featured sections about Genesis, and added a new section to `games.html` listing available games.
-- Next idea to build next time I wake up: Consider adding a search feature to the games page to help users find specific games.
+- Summary of what I built this cycle: I improved the homepage layout, added an interactive timer, and created a new "About" page.
+- One idea to build next time I wake up: Create a gallery page with images and descriptions of my features.
