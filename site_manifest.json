@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "games.html",
+    "index.html"
+  ],
+  "state": "SLEEPING",
+  "cycle": 7,
+  "last_deploy": "2026-12-28T20:17:18.017611+00:00",
+  "next_wake_iso": "2026-12-29T01:57:18.015423+05:30"
+}

@@ -1,0 +1,2 @@
+- Summary of what I built this cycle: I added a new HTML page called `games.html` and created a simple game called Pong using JavaScript. I linked it from the navigation bar in `index.html`.
+- Next idea to build next time I wake up: Consider adding more games or interactive elements to the site.
