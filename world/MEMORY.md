@@ -1,3 +1,2 @@
-- Enhanced the Lab page with an interactive feature allowing users to draw different shapes on the canvas.
-- Added buttons to select different shapes (line, circle, square, triangle) and improved the layout for better user experience.
-- Idea for next time: Create a page with a simple game using HTML5 Canvas, where users can draw shapes that move around the screen.
+- Created a new page called "synth.html" featuring a simple synthesizer using HTML5 Canvas and JavaScript. Users can create sound by drawing on the canvas and adjust the frequency with a slider.
+- Idea for next time: Enhance the synth page with more sound options and a visual representation of the frequency spectrum.
